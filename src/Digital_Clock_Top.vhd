@@ -10,7 +10,8 @@ entity Digital_Clock_Top is
         btn_dismiss : in std_logic;
         seg         : out std_logic_vector(6 downto 0);
         an          : out std_logic_vector(3 downto 0);
-        led_alarm   : out std_logic
+        led_alarm   : out std_logic;
+        buzzer      : out std_logic
     );
 end entity Digital_Clock_Top;
 
@@ -30,7 +31,7 @@ architecture rtl of Digital_Clock_Top is
     signal carry_time_min, carry_alm_min : std_logic;
     signal carry_time_hr, carry_alm_hr : std_logic; -- unused but required for mapping
     
-    signal trigger : std_logic;
+    signal trigger, alarm_active : std_logic;
     signal d3, d2, d1, d0 : natural range 0 to 9;
     signal blank : std_logic_vector(3 downto 0);
     
@@ -106,16 +107,16 @@ begin
         port map ( clk => clk, reset => '0', en => en_alm_hr, tens => alm_hr_t, ones => alm_hr_u, carry => carry_alm_hr );
 
     -- 5. Alarm Logic
-    comp_inst : entity work.Alarm_Comparator
-        port map (
-            time_hr_t => time_hr_t, time_hr_u => time_hr_u, time_min_t => time_min_t, time_min_u => time_min_u,
-            alm_hr_t => alm_hr_t, alm_hr_u => alm_hr_u, alm_min_t => alm_min_t, alm_min_u => alm_min_u,
-            trigger => trigger
-        );
+    trigger <= '1' when (time_hr_t = alm_hr_t and time_hr_u = alm_hr_u and time_min_t = alm_min_t and time_min_u = alm_min_u) else '0';
 
     alm_ctrl_inst : entity work.Alarm_Controller
         port map (
-            clk => clk, tick_1Hz => tick_1Hz, tick_2Hz => tick_2Hz, trigger => trigger, btn_dismiss => db_dismiss, led_blink => led_alarm
+            clk => clk, tick_1Hz => tick_1Hz, tick_2Hz => tick_2Hz, trigger => trigger, btn_dismiss => db_dismiss, led_blink => led_alarm, alarm_active => alarm_active
+        );
+
+    buzzer_inst : entity work.Alarm_Buzzer_Tune
+        port map (
+            clk => clk, alarm_active => alarm_active, buzzer => buzzer
         );
 
     -- 6. Display Logic

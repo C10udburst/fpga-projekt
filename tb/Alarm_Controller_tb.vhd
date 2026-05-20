@@ -11,11 +11,12 @@ architecture sim of Alarm_Controller_tb is
     signal trigger     : std_logic := '0';
     signal btn_dismiss : std_logic := '0';
     signal led_blink   : std_logic;
+    signal alarm_active: std_logic;
 
     constant CLK_PERIOD : time := 10 ns;
 begin
     uut: entity work.Alarm_Controller
-        port map ( clk => clk, tick_1Hz => tick_1Hz, tick_2Hz => tick_2Hz, trigger => trigger, btn_dismiss => btn_dismiss, led_blink => led_blink );
+        port map ( clk => clk, tick_1Hz => tick_1Hz, tick_2Hz => tick_2Hz, trigger => trigger, btn_dismiss => btn_dismiss, led_blink => led_blink, alarm_active => alarm_active );
 
     clk_process: process
     begin

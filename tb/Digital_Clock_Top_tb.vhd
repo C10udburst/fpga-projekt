@@ -15,6 +15,7 @@ architecture sim of Digital_Clock_Top_tb is
     signal seg         : std_logic_vector(6 downto 0);
     signal an          : std_logic_vector(3 downto 0);
     signal led_alarm   : std_logic;
+    signal buzzer      : std_logic;
 
     constant CLK_PERIOD : time := 10 ns; -- 100 MHz
 begin
@@ -27,7 +28,8 @@ begin
             btn_dismiss => btn_dismiss,
             seg         => seg,
             an          => an,
-            led_alarm   => led_alarm
+            led_alarm   => led_alarm,
+            buzzer      => buzzer
         );
 
     -- Clock generation

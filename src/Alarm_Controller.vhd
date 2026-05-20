@@ -8,7 +8,8 @@ entity Alarm_Controller is
         tick_2Hz    : in std_logic;
         trigger     : in std_logic;
         btn_dismiss : in std_logic;
-        led_blink   : out std_logic
+        led_blink   : out std_logic;
+        alarm_active: out std_logic
     );
 end entity Alarm_Controller;
 
@@ -26,6 +27,7 @@ begin
             case state is
                 when IDLE =>
                     led_blink <= '0';
+                    alarm_active <= '0';
                     if trigger = '1' and trigger_prev = '0' then
                         state <= ALARMING;
                         duration <= 0;
@@ -33,6 +35,7 @@ begin
 
                 when ALARMING =>
                     led_blink <= tick_2Hz;
+                    alarm_active <= '1';
 
                     if btn_dismiss = '1' then
                         state <= IDLE;
