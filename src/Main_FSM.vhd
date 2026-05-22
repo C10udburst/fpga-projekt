@@ -11,13 +11,15 @@ end entity Main_FSM;
 
 architecture rtl of Main_FSM is
     signal current_mode : std_logic_vector(1 downto 0) := "00";
+    signal btn_prev : std_logic := '0';
 begin
     mode <= current_mode;
 
     process(clk)
     begin
         if rising_edge(clk) then
-            if btn_mode = '1' then
+            -- Edge detection: detect rising edge of btn_mode
+            if btn_mode = '1' and btn_prev = '0' then
                 if current_mode = "00" then
                     current_mode <= "01";
                 elsif current_mode = "01" then
@@ -26,6 +28,7 @@ begin
                     current_mode <= "00";
                 end if;
             end if;
+            btn_prev <= btn_mode;
         end if;
     end process;
 end architecture rtl;

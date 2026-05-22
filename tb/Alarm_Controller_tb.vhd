@@ -40,14 +40,67 @@ begin
 
     stim_proc: process
     begin
+        -- Test 1: Initial state should be IDLE
         wait for 50 ns;
+        assert led_blink = '0'
+            report "Initial LED should be off"
+            severity error;
+        assert alarm_active = '0'
+            report "Initial alarm_active should be 0"
+            severity error;
+        report "Test 1 passed: Initial state is IDLE" severity note;
+        
+        -- Test 2: Trigger should activate alarm
         trigger <= '1';
         wait for 20 ns;
         trigger <= '0';
+        wait for 50 ns;
+        assert alarm_active = '1'
+            report "alarm_active should be 1 after trigger"
+            severity error;
+        report "Test 2 passed: Trigger activates alarm" severity note;
+        
+        -- Test 3: LED should blink with tick_2Hz while alarming
+        wait for 90 ns;  -- tick_2Hz comes
+        wait for CLK_PERIOD;
+        assert led_blink = tick_2Hz
+            report "LED should follow tick_2Hz while alarming"
+            severity error;
+        report "Test 3 passed: LED blinks with tick_2Hz" severity note;
+        
+        -- Test 4: Dismiss button should stop alarm
         wait for 200 ns;
         btn_dismiss <= '1';
         wait for 20 ns;
         btn_dismiss <= '0';
+        wait for 50 ns;
+        assert alarm_active = '0'
+            report "alarm_active should be 0 after dismiss"
+            severity error;
+        assert led_blink = '0'
+            report "LED should be off after dismiss"
+            severity error;
+        report "Test 4 passed: Dismiss button stops alarm" severity note;
+        
+        -- Test 5: Auto-timeout after 60 seconds
+        trigger <= '1';
+        wait for 20 ns;
+        trigger <= '0';
+        wait for 50 ns;
+        assert alarm_active = '1' report "Alarm should be active" severity error;
+        
+        -- Simulate 60 tick_1Hz pulses (60 seconds)
+        for i in 0 to 59 loop
+            wait for 190 ns;  -- tick_1Hz at 90ns from start, tick_2Hz at 90ns too
+        end loop;
+        
+        wait for 50 ns;
+        assert alarm_active = '0'
+            report "Alarm should auto-timeout after 60 seconds"
+            severity error;
+        report "Test 5 passed: Auto-timeout works" severity note;
+        
+        report "Alarm_Controller test completed successfully!" severity note;
         wait;
     end process;
 end architecture sim;

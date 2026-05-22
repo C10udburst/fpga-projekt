@@ -31,15 +31,17 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            if tick_2Hz = '1' then
-                blink_state <= not blink_state;
-            end if;
-
             if mode = "10" then -- SET_ALARM
                 d3 <= alm_hr_t;
                 d2 <= alm_hr_u;
                 d1 <= alm_min_t;
                 d0 <= alm_min_u;
+                
+                -- Toggle blink state on tick_2Hz
+                if tick_2Hz = '1' then
+                    blink_state <= not blink_state;
+                end if;
+                
                 if blink_state = '1' then
                     blank <= "1111";
                 else
@@ -50,8 +52,9 @@ begin
                 d2 <= time_hr_u;
                 d1 <= time_min_t;
                 d0 <= time_min_u;
-                -- Cyfry migaja tylko w trybie SET_ALARM (zgodnie z wymaganiami)
                 blank <= "0000";
+                -- Reset blink_state when exiting SET_ALARM mode
+                blink_state <= '0';
             end if;
         end if;
     end process;

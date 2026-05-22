@@ -1,0 +1,28 @@
+{
+  "name": "vivado-testbench-extension",
+  "version": "1.0.0",
+  "description": "Pi extension for running and analyzing Vivado VHDL testbenches",
+  "author": "VHDL Project",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "pi": {
+    "extensions": ["vivado-testbench.ts"]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "vivado",
+    "vhdl",
+    "testbench",
+    "simulation",
+    "pi-extension"
+  ],
+  "notes": {
+    "setup": "Ensure VIVADO_BIN environment variable points to your Vivado bin directory",
+    "vivado_path": "Default: D:\\Windows\\Programy\\FPGA\\2025.2\\Vivado\\bin",
+    "project_structure": "Expects: ./src (VHDL sources), ./tb (testbenches)",
+    "documentation": "See README.md and QUICKSTART.md for details"
+  }
+}
