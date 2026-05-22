@@ -12,11 +12,21 @@ architecture sim of BCD_Counter_tb is
     signal ones  : natural range 0 to 9;
     signal carry : std_logic;
 
+    signal hr_reset : std_logic := '0';
+    signal hr_en    : std_logic := '0';
+    signal hr_tens  : natural range 0 to 9;
+    signal hr_ones  : natural range 0 to 9;
+    signal hr_carry : std_logic;
+
     constant CLK_PERIOD : time := 10 ns;
 begin
     uut: entity work.BCD_Counter
         generic map ( LIMIT => 59 )
         port map ( clk => clk, reset => reset, en => en, tens => tens, ones => ones, carry => carry );
+
+    hr_uut: entity work.BCD_Counter
+        generic map ( LIMIT => 23 )
+        port map ( clk => clk, reset => hr_reset, en => hr_en, tens => hr_tens, ones => hr_ones, carry => hr_carry );
 
     clk_process: process
     begin
@@ -76,6 +86,22 @@ begin
         assert tens = 0 and ones = 0 report "Counter should remain at 0 when disabled" severity error;
         report "Test 6 passed: Disable works" severity note;
         
+        -- Test 7: Hour counter (0-23) wraps correctly
+        hr_reset <= '1';
+        wait for 2 * CLK_PERIOD;
+        hr_reset <= '0';
+        hr_en <= '1';
+        for i in 1 to 23 loop
+            wait for CLK_PERIOD;
+            assert (hr_tens * 10 + hr_ones) = i
+                report "Hour count " & integer'image(i) & ": value=" & integer'image(hr_tens*10+hr_ones) & " (expected " & integer'image(i) & ")"
+                severity error;
+        end loop;
+        wait for CLK_PERIOD;
+        assert hr_carry = '1' report "Hour counter should carry at 23 -> 0" severity error;
+        assert hr_tens = 0 and hr_ones = 0 report "Hour counter should wrap to 0" severity error;
+        report "Test 7 passed: Hour counter wraps at 23" severity note;
+
         report "BCD_Counter test completed successfully!" severity note;
         wait;
     end process;

@@ -16,26 +16,29 @@ end entity Alarm_Controller;
 architecture rtl of Alarm_Controller is
     type state_type is (IDLE, ALARMING);
     signal state : state_type := IDLE;
-    signal trigger_prev : std_logic := '0';
+    signal idle_armed : std_logic := '0';
     signal duration : integer range 0 to 60 := 0; -- 60 seconds
 begin
     process(clk)
     begin
         if rising_edge(clk) then
-            trigger_prev <= trigger;
-
             case state is
                 when IDLE =>
                     led_blink <= '0';
                     alarm_active <= '0';
-                    if trigger = '1' and trigger_prev = '0' then
+
+                    if trigger = '0' then
+                        idle_armed <= '1';
+                    elsif trigger = '1' and idle_armed = '1' then
                         state <= ALARMING;
                         duration <= 0;
+                        idle_armed <= '0';
                     end if;
 
                 when ALARMING =>
                     led_blink <= tick_2Hz;
                     alarm_active <= '1';
+                    idle_armed <= '0';
 
                     if btn_dismiss = '1' then
                         state <= IDLE;

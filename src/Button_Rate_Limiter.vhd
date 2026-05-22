@@ -11,11 +11,12 @@ entity Button_Rate_Limiter is
 end entity Button_Rate_Limiter;
 
 architecture rtl of Button_Rate_Limiter is
-    type state_type is (IDLE, WAIT_0_1S, WAIT_1S, HELD);
+    type state_type is (IDLE, AFTER_PULSE);
     signal state : state_type := IDLE;
-    signal tick_count : integer range 0 to 10 := 0;
+    signal tick_count : integer range 0 to 10 := 0; -- ticks since last pulse
 begin
     process(clk)
+        variable next_count : integer;
     begin
         if rising_edge(clk) then
             btn_pulse <= '0';
@@ -24,40 +25,31 @@ begin
                 when IDLE =>
                     if btn_in = '1' then
                         btn_pulse <= '1';
-                        state <= WAIT_0_1S;
+                        state <= AFTER_PULSE;
                         tick_count <= 0;
                     end if;
 
-                when WAIT_0_1S =>
-                    if btn_in = '0' then
-                        state <= IDLE;
-                    elsif tick_10Hz = '1' then
-                        state <= WAIT_1S;
-                        tick_count <= 0;
-                    end if;
-
-                when WAIT_1S =>
-                    if btn_in = '0' then
-                        state <= IDLE;
-                    elsif tick_10Hz = '1' then
-                        if tick_count = 8 then -- total 10 ticks = 1s since initial press
-                            btn_pulse <= '1';
-                            state <= HELD;
-                            tick_count <= 0;
-                        else
-                            tick_count <= tick_count + 1;
+                when AFTER_PULSE =>
+                    if tick_10Hz = '1' then
+                        next_count := tick_count + 1;
+                        if next_count > 10 then
+                            next_count := 10;
                         end if;
-                    end if;
 
-                when HELD =>
-                    if btn_in = '0' then
-                        state <= IDLE;
-                    elsif tick_10Hz = '1' then
-                        if tick_count = 9 then -- every 1s
-                            btn_pulse <= '1';
-                            tick_count <= 0;
+                        if btn_in = '1' then
+                            if next_count >= 10 then
+                                btn_pulse <= '1';
+                                tick_count <= 0;
+                            else
+                                tick_count <= next_count;
+                            end if;
                         else
-                            tick_count <= tick_count + 1;
+                            if next_count >= 1 then
+                                state <= IDLE;
+                                tick_count <= 0;
+                            else
+                                tick_count <= next_count;
+                            end if;
                         end if;
                     end if;
             end case;

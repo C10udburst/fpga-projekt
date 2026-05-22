@@ -88,15 +88,27 @@ begin
             report "PASS: Transition back to NORMAL (00)" severity note;
         end if;
         
-        -- Test 5: Mode should stay stable without button press
+        -- Test 5: Holding button should not cycle multiple times
+        btn_mode <= '1';
+        wait for 50 ns;
+        btn_mode <= '0';
+        wait for 20 ns;
+        if mode /= "01" then
+            report "FAIL: Holding btn_mode should only advance once to 01, got " & to_string(mode) severity error;
+            test_failed := true;
+        else
+            report "PASS: Holding btn_mode advances once" severity note;
+        end if;
+
+        -- Test 6: Mode should stay stable without button press
         wait for 100 ns;
-        if mode /= "00" then
-            report "FAIL: Mode should remain 00, got " & to_string(mode) severity error;
+        if mode /= "01" then
+            report "FAIL: Mode should remain 01, got " & to_string(mode) severity error;
             test_failed := true;
         else
             report "PASS: Mode stable without button press" severity note;
         end if;
-        
+
         if test_failed then
             report "TESTBENCH FAILED" severity error;
         else

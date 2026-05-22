@@ -26,22 +26,30 @@ begin
         wait for CLK_PERIOD/2;
     end process;
 
-    tick_process: process
+    tick_1Hz_process: process
     begin
-        tick_1Hz <= '0';
-        tick_2Hz <= '0';
-        wait for 90 ns;
-        tick_2Hz <= '1';
-        wait for CLK_PERIOD;
-        tick_2Hz <= '0';
-        tick_1Hz <= '1';
-        wait for CLK_PERIOD;
+        loop
+            tick_1Hz <= '0';
+            wait for 9 * CLK_PERIOD;
+            tick_1Hz <= '1';
+            wait for CLK_PERIOD;
+        end loop;
+    end process;
+
+    tick_2Hz_process: process
+    begin
+        loop
+            tick_2Hz <= '0';
+            wait for 4 * CLK_PERIOD;
+            tick_2Hz <= '1';
+            wait for CLK_PERIOD;
+        end loop;
     end process;
 
     stim_proc: process
     begin
         -- Test 1: Initial state should be IDLE
-        wait for 50 ns;
+        wait for 2 * CLK_PERIOD;
         assert led_blink = '0'
             report "Initial LED should be off"
             severity error;
@@ -49,31 +57,35 @@ begin
             report "Initial alarm_active should be 0"
             severity error;
         report "Test 1 passed: Initial state is IDLE" severity note;
-        
+
         -- Test 2: Trigger should activate alarm
         trigger <= '1';
-        wait for 20 ns;
+        wait for CLK_PERIOD;
         trigger <= '0';
-        wait for 50 ns;
+        wait for 2 * CLK_PERIOD;
         assert alarm_active = '1'
             report "alarm_active should be 1 after trigger"
             severity error;
         report "Test 2 passed: Trigger activates alarm" severity note;
-        
+
         -- Test 3: LED should blink with tick_2Hz while alarming
-        wait for 90 ns;  -- tick_2Hz comes
+        wait until tick_2Hz = '1';
         wait for CLK_PERIOD;
-        assert led_blink = tick_2Hz
+        assert led_blink = '1'
             report "LED should follow tick_2Hz while alarming"
             severity error;
+        wait until tick_2Hz = '0';
+        wait for CLK_PERIOD;
+        assert led_blink = '0'
+            report "LED should turn off when tick_2Hz is low"
+            severity error;
         report "Test 3 passed: LED blinks with tick_2Hz" severity note;
-        
+
         -- Test 4: Dismiss button should stop alarm
-        wait for 200 ns;
         btn_dismiss <= '1';
-        wait for 20 ns;
+        wait for CLK_PERIOD;
         btn_dismiss <= '0';
-        wait for 50 ns;
+        wait for 2 * CLK_PERIOD;
         assert alarm_active = '0'
             report "alarm_active should be 0 after dismiss"
             severity error;
@@ -81,25 +93,45 @@ begin
             report "LED should be off after dismiss"
             severity error;
         report "Test 4 passed: Dismiss button stops alarm" severity note;
-        
-        -- Test 5: Auto-timeout after 60 seconds
+
+        -- Test 5: No retrigger while trigger is held high
         trigger <= '1';
-        wait for 20 ns;
+        wait for CLK_PERIOD;
         trigger <= '0';
-        wait for 50 ns;
+        wait for 2 * CLK_PERIOD;
         assert alarm_active = '1' report "Alarm should be active" severity error;
-        
-        -- Simulate 60 tick_1Hz pulses (60 seconds)
-        for i in 0 to 59 loop
-            wait for 190 ns;  -- tick_1Hz at 90ns from start, tick_2Hz at 90ns too
+
+        btn_dismiss <= '1';
+        wait for CLK_PERIOD;
+        btn_dismiss <= '0';
+        trigger <= '1';
+        wait for 5 * CLK_PERIOD;
+        assert alarm_active = '0'
+            report "Alarm should not retrigger while trigger is held high"
+            severity error;
+        trigger <= '0';
+        wait for 2 * CLK_PERIOD;
+        trigger <= '1';
+        wait for CLK_PERIOD;
+        trigger <= '0';
+        wait for 2 * CLK_PERIOD;
+        assert alarm_active = '1'
+            report "Alarm should retrigger after trigger edge"
+            severity error;
+        report "Test 5 passed: Trigger edge required" severity note;
+
+        -- Test 6: Auto-timeout after 60 seconds
+        for i in 1 to 60 loop
+            wait until tick_1Hz = '1';
+            wait for CLK_PERIOD;
         end loop;
-        
-        wait for 50 ns;
+
+        wait for 2 * CLK_PERIOD;
         assert alarm_active = '0'
             report "Alarm should auto-timeout after 60 seconds"
             severity error;
-        report "Test 5 passed: Auto-timeout works" severity note;
-        
+        report "Test 6 passed: Auto-timeout works" severity note;
+
         report "Alarm_Controller test completed successfully!" severity note;
         wait;
     end process;
