@@ -10,7 +10,7 @@ architecture sim of Alarm_Buzzer_Tune_tb is
     signal buzzer       : std_logic;
 
     constant CLK_PERIOD : time := 10 ns;
-    constant CLK_FREQ_HZ : integer := 100;
+    constant CLK_FREQ_HZ : integer := 100_000_000;  -- 100 MHz to match 10 ns period
     constant NOTE_DURATION_MS : integer := 10;
 begin
     uut: entity work.Alarm_Buzzer_Tune
@@ -39,7 +39,7 @@ begin
         -- Test 2: Buzzer toggles when alarm active
         alarm_active <= '1';
         last_buzzer := buzzer;
-        for i in 1 to 200 loop
+        for i in 1 to 2_000_000 loop  -- Increased to 20ms at 100MHz
             wait for CLK_PERIOD;
             if buzzer /= last_buzzer then
                 toggle_count := toggle_count + 1;
