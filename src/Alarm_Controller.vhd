@@ -18,6 +18,7 @@ architecture rtl of Alarm_Controller is
     signal state : state_type := IDLE;
     signal idle_armed : std_logic := '0';
     signal duration : integer range 0 to 60 := 0; -- 60 seconds
+    signal blink_ff : std_logic := '0';
 begin
     process(clk)
     begin
@@ -26,6 +27,7 @@ begin
                 when IDLE =>
                     led_blink <= '0';
                     alarm_active <= '0';
+                    blink_ff <= '0';
 
                     if trigger = '0' then
                         idle_armed <= '1';
@@ -36,9 +38,14 @@ begin
                     end if;
 
                 when ALARMING =>
-                    led_blink <= tick_2Hz;
+                    --led_blink <= tick_2Hz;
                     alarm_active <= '1';
                     idle_armed <= '0';
+                    
+                    if tick_2Hz = '1' then
+                       blink_ff <= not blink_ff;
+                    end if;
+                    led_blink <= blink_ff; 
 
                     if btn_dismiss = '1' then
                         state <= IDLE;
