@@ -11,6 +11,8 @@ entity Digital_Clock_Top is
         seg         : out std_logic_vector(6 downto 0);
         an          : out std_logic_vector(3 downto 0);
         led_alarm   : out std_logic;
+        led_alarm_status : out std_logic;
+        led_alarm_trigger : out std_logic;
         buzzer      : out std_logic
     );
 end entity Digital_Clock_Top;
@@ -37,6 +39,9 @@ architecture rtl of Digital_Clock_Top is
     
     -- Enable Logic for Counters
     signal tick_min : std_logic := '0';
+    
+    ---
+    ---signal buzzer : std_logic;
 begin
     -- 1. Tick Generator
     tick_gen_inst : entity work.Tick_Generator
@@ -132,5 +137,9 @@ begin
         port map (
             clk => clk, d3 => d3, d2 => d2, d1 => d1, d0 => d0, blank => blank, seg => seg, an => an
         );
+    
+    led_alarm_trigger <= trigger;
+    led_alarm_status <= alarm_active;
+    
 
 end architecture rtl;
