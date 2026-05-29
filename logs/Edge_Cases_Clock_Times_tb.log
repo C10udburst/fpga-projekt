@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+Note: === EDGE CASES CLOCK TIMES TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Edge_Cases_Clock_Times_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Edge_Cases_Clock_Times_tb.vhd
+Note: Test 1: Midnight (00:00)
+Time: 100 us  Iteration: 0  Process: /Edge_Cases_Clock_Times_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Edge_Cases_Clock_Times_tb.vhd

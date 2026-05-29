@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+Note: DisplayMux4 test completed successfully!
+Time: 120 ns  Iteration: 0  Process: /DisplayMux4_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/DisplayMux4_tb.vhd

@@ -1,4 +1,3 @@
 .vivado_sim_work/
-*.log
 *.jou
 dfx_runtime.txt

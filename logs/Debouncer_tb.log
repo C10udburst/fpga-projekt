@@ -1,0 +1,13 @@
+Time resolution is 1 ps
+Note: Test 1 passed: Initial state is 0
+Time: 20 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd
+Note: Test 2 passed: Noisy input blocked
+Time: 40 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd
+Note: Test 3 passed: State remains 0
+Time: 60 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd
+Note: Test 4 passed: Stable input propagates
+Time: 210 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd
+Note: Test 5 passed: State returns to 0
+Time: 360 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd
+Note: Debouncer test completed successfully!
+Time: 360 ns  Iteration: 0  Process: /Debouncer_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_tb.vhd

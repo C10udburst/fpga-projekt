@@ -1,0 +1,15 @@
+Time resolution is 1 ps
+Note: PASS: Initial mode is NORMAL (00)
+Time: 20 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: PASS: Transition to SET_TIME (01)
+Time: 60 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: PASS: Transition to SET_ALARM (10)
+Time: 100 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: PASS: Transition back to NORMAL (00)
+Time: 140 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: PASS: Holding btn_mode advances once
+Time: 210 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: PASS: Mode stable without button press
+Time: 310 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd
+Note: TESTBENCH PASSED
+Time: 310 ns  Iteration: 0  Process: /Main_FSM_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Main_FSM_tb.vhd

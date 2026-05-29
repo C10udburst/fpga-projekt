@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+Note: Tick_Generator test completed successfully!
+Time: 10010 ns  Iteration: 0  Process: /Tick_Generator_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Tick_Generator_tb.vhd

@@ -1,0 +1,37 @@
+Time resolution is 1 ps
+Note: === DEBOUNCER ADVANCED TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 1: Single spike glitch
+Time: 0 ps  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 1 PASSED: Single spike filtered
+Time: 220 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 2: Multiple bounces pattern
+Time: 220 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 2 PASSED: Bounces filtered, stable input propagated
+Time: 480 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 3: Boundary condition (debounce completion)
+Time: 480 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 3 PASSED: Debounce transition works
+Time: 830 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 4: Rapid state transitions
+Time: 830 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 4 PASSED: Rapid transitions handled correctly
+Time: 1680 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 5: Long noise burst followed by clean signal
+Time: 1680 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 5 PASSED: Recovery from noise burst
+Time: 2630 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 6: Slow but clean transitions
+Time: 2630 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 6 PASSED: Slow clean transitions work
+Time: 3030 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 7: Release during debounce
+Time: 3030 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 7 PASSED: Transition during debounce handled
+Time: 3480 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 8: Alternating pattern complexity
+Time: 3480 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: Test 8 PASSED: Complex alternating patterns handled
+Time: 4680 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd
+Note: === DEBOUNCER ADVANCED TEST COMPLETED SUCCESSFULLY ===
+Time: 4680 ns  Iteration: 0  Process: /Debouncer_Advanced_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Debouncer_Advanced_tb.vhd

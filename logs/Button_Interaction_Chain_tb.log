@@ -1,0 +1,47 @@
+Time resolution is 1 ps
+Note: === BUTTON INTERACTION CHAIN TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 1: Debouncer filters short glitches
+Time: 1 us  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 1: Short glitch rejected by debouncer
+Time: 1220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 2: Debouncer passes stable input
+Time: 1220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 2: Stable input processed by debouncer
+Time: 2220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 3: Button bounce pattern rejection
+Time: 2220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 3: Bounce pattern handled
+Time: 3020 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 4: Mode state transitions
+Time: 3020 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 4: Mode transitions detected
+Time: 5920 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 5: Rate limiter prevents button bounce
+Time: 5920 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 5: Rate limiter prevents spurious pulses
+Time: 7070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 6: Rapid button presses are limited
+Time: 7070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 6: Rapid presses handled correctly
+Time: 9570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 7: Long button press rate-limited repeat
+Time: 9570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 7: Long hold produces limited output
+Time: 12070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 8: Clean transitions through debouncer
+Time: 12070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 8: Clean transitions completed
+Time: 13470 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 9: FSM responds to debounced input
+Time: 13470 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Starting mode transitions test
+Time: 13670 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 9: FSM responsiveness verified
+Time: 14570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 10: Full chain integration test
+Time: 14570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 10: Full integration test completed
+Time: 19270 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: === BUTTON INTERACTION CHAIN TEST COMPLETED SUCCESSFULLY ===
+Time: 19270 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd

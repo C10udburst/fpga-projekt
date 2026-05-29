@@ -1,0 +1,11 @@
+Time resolution is 1 ps
+Note: Test 1 passed: Initial pulse on press
+Time: 260 ns  Iteration: 0  Process: /Button_Rate_Limiter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Rate_Limiter_tb.vhd
+Note: Test 2 passed: Cooldown blocks early pulse
+Time: 310 ns  Iteration: 0  Process: /Button_Rate_Limiter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Rate_Limiter_tb.vhd
+Note: Test 3 passed: Pulse after cooldown
+Time: 460 ns  Iteration: 0  Process: /Button_Rate_Limiter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Rate_Limiter_tb.vhd
+Note: Test 4 passed: Hold repeat interval enforced
+Time: 1400 ns  Iteration: 0  Process: /Button_Rate_Limiter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Rate_Limiter_tb.vhd
+Note: Button_Rate_Limiter test completed successfully!
+Time: 1400 ns  Iteration: 0  Process: /Button_Rate_Limiter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Rate_Limiter_tb.vhd

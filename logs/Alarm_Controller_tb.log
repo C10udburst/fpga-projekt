@@ -1,0 +1,15 @@
+Time resolution is 1 ps
+Note: Test 1 passed: Initial state is IDLE
+Time: 20 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Test 2 passed: Trigger activates alarm
+Time: 50 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Test 3 passed: LED blinks with tick_2Hz
+Time: 110 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Test 4 passed: Dismiss button stops alarm
+Time: 140 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Test 5 passed: Trigger edge required
+Time: 280 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Test 6 passed: Auto-timeout works
+Time: 6220 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd
+Note: Alarm_Controller test completed successfully!
+Time: 6220 ns  Iteration: 0  Process: /Alarm_Controller_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Controller_tb.vhd

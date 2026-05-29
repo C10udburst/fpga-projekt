@@ -1,0 +1,9 @@
+Time resolution is 1 ps
+Note: === SANITY CHECK TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Sanity_Check_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Sanity_Check_tb.vhd
+Note: Test 3: Wait cycle PASSED
+Time: 120 ns  Iteration: 0  Process: /Sanity_Check_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Sanity_Check_tb.vhd
+Note: === SANITY CHECK TEST COMPLETE ===
+Time: 120 ns  Iteration: 0  Process: /Sanity_Check_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Sanity_Check_tb.vhd
+Note: ALL TESTS PASSED!
+Time: 120 ns  Iteration: 0  Process: /Sanity_Check_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Sanity_Check_tb.vhd

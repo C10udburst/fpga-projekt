@@ -1,0 +1,146 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue May 26 10:50:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {C:\Users\Cloudburst\Desktop\vhdl\.vivado_sim_work\sim.tcl}
+# file mkdir "C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb"
+# create_project -force sim_proj_Button_Interaction_Chain_tb "C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb"
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb'
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:06 . Memory (MB): peak = 526.305 ; gain = 221.355
+# set_property simulator_language mixed [current_project]
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Alarm_Buzzer_Tune.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Alarm_Controller.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/BCD_Counter.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Button_Rate_Limiter.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Debouncer.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Digital_Clock_Top.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/DisplayMux4.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Display_Formatter.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Main_FSM.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/N7SEG.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/src/Tick_Generator.vhd"
+# add_files "C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd"
+# set_property top Button_Interaction_Chain_tb [current_fileset -simset]
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Vivado 12-28535] Process started - Tue May 26 10:50:15 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'Button_Interaction_Chain_tb'
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb/sim_proj_Button_Interaction_Chain_tb.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'D:/Windows/Programy/FPGA/2025.2/Vivado/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'Button_Interaction_Chain_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb/sim_proj_Button_Interaction_Chain_tb.sim/sim_1/behav/xsim'
+"xvhdl --incr --relax -prj Button_Interaction_Chain_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Cloudburst/Desktop/vhdl/src/Debouncer.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'Debouncer'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Cloudburst/Desktop/vhdl/src/Button_Rate_Limiter.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'Button_Rate_Limiter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Cloudburst/Desktop/vhdl/src/Main_FSM.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'Main_FSM'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'Button_Interaction_Chain_tb'
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb/sim_proj_Button_Interaction_Chain_tb.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot Button_Interaction_Chain_tb_behav xil_defaultlib.Button_Interaction_Chain_tb -log elaborate.log"
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Windows/Programy/FPGA/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot Button_Interaction_Chain_tb_behav xil_defaultlib.Button_Interaction_Chain_tb -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling architecture rtl of entity xil_defaultlib.Debouncer [\Debouncer(stable_cycles=10)\]
+Compiling architecture rtl of entity xil_defaultlib.Button_Rate_Limiter [button_rate_limiter_default]
+Compiling architecture rtl of entity xil_defaultlib.Main_FSM [main_fsm_default]
+Compiling architecture sim of entity xil_defaultlib.button_interaction_chain_tb
+Built simulation snapshot Button_Interaction_Chain_tb_behav
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Cloudburst/Desktop/vhdl/.vivado_sim_work/vivado_proj_Button_Interaction_Chain_tb/sim_proj_Button_Interaction_Chain_tb.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "Button_Interaction_Chain_tb_behav -key {Behavioral:sim_1:Functional:Button_Interaction_Chain_tb} -tclbatch {Button_Interaction_Chain_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source Button_Interaction_Chain_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1000ns
+Note: === BUTTON INTERACTION CHAIN TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 1: Debouncer filters short glitches
+Time: 1 us  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'Button_Interaction_Chain_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 533.180 ; gain = 6.875
+# run 100us
+Note: Test 1: Short glitch rejected by debouncer
+Time: 1220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 2: Debouncer passes stable input
+Time: 1220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 2: Stable input processed by debouncer
+Time: 2220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 3: Button bounce pattern rejection
+Time: 2220 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 3: Bounce pattern handled
+Time: 3020 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 4: Mode state transitions
+Time: 3020 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 4: Mode transitions detected
+Time: 5920 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 5: Rate limiter prevents button bounce
+Time: 5920 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 5: Rate limiter prevents spurious pulses
+Time: 7070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 6: Rapid button presses are limited
+Time: 7070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 6: Rapid presses handled correctly
+Time: 9570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 7: Long button press rate-limited repeat
+Time: 9570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 7: Long hold produces limited output
+Time: 12070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 8: Clean transitions through debouncer
+Time: 12070 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 8: Clean transitions completed
+Time: 13470 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 9: FSM responds to debounced input
+Time: 13470 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Starting mode transitions test
+Time: 13670 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 9: FSM responsiveness verified
+Time: 14570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 10: Full chain integration test
+Time: 14570 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: Test 10: Full integration test completed
+Time: 19270 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+Note: === BUTTON INTERACTION CHAIN TEST COMPLETED SUCCESSFULLY ===
+Time: 19270 ns  Iteration: 0  Process: /Button_Interaction_Chain_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Button_Interaction_Chain_tb.vhd
+# close_sim
+INFO: [Simtcl 6-16] Simulation closed
+# exit
+INFO: [Common 17-206] Exiting Vivado at Tue May 26 10:50:23 2026...

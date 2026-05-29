@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+Note: === ALARM TIMING ACCURACY TEST START ===
+Time: 0 ps  Iteration: 0  Process: /Alarm_Timing_Accuracy_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Timing_Accuracy_tb.vhd
+Note: Test 1: Alarm triggers at exact time match
+Time: 100 us  Iteration: 0  Process: /Alarm_Timing_Accuracy_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/Alarm_Timing_Accuracy_tb.vhd

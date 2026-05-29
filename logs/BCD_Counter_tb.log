@@ -1,0 +1,17 @@
+Time resolution is 1 ps
+Note: Test 1 passed: Reset works correctly
+Time: 30 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 2 passed: Enable control works
+Time: 70 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 3 passed: Counting 0-9 works
+Time: 160 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 4 passed: Counting to 59 works
+Time: 660 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 5 passed: Overflow and wrap works
+Time: 670 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 6 passed: Disable works
+Time: 680 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: Test 7 passed: Hour counter wraps at 23
+Time: 940 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
+Note: BCD_Counter test completed successfully!
+Time: 940 ns  Iteration: 0  Process: /BCD_Counter_tb/stim_proc  File: C:/Users/Cloudburst/Desktop/vhdl/tb/BCD_Counter_tb.vhd
